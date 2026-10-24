@@ -1,0 +1,40 @@
+services:
+  cloud-ssh-tunnel:
+    image: ghcr.io/erebe/wstunnel@sha256:e2b62fac898406c73342e8e50fc21f7e221c17811aad532ed3a80a2e3c327b79
+    container_name: mypi-cloud-ssh-tunnel
+    restart: unless-stopped
+    entrypoint: ["/home/app/wstunnel"]
+    command: ["server", "--log-lvl", "WARN", "--restrict-to", "host.docker.internal:22", "--restrict-http-upgrade-path-prefix", "codex-ssh", "ws://0.0.0.0:8080"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - video_url_download
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  cloud-https-ingress:
+    image: haproxy@sha256:cf3af0facf7eb22b9fee463daf0fbc07ead740b8150696dce724264faf7b4318
+    container_name: mypi-cloud-https-ingress
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./cloud-access/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=8m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  cloud-ssh-files:
+    image: ghcr.io/qinbatista/la-dns-tls-proxy@sha256:e4617757fd067fa00428a5cfa86e19f4e4e578fef95977ff270b690b7a4a36c3
+    container_name: mypi-cloud-ssh-files
+    restart: unless-stopped
+    entrypoint: ["caddy"]
+    command: ["file-server", "--listen", ":8080", "--root", "/srv/cloud"]
+    volumes:
+      - /var/lib/mypi-cloud-access/public:/srv/cloud:ro
+    networks:
+      - video_url_download
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

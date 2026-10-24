@@ -19,6 +19,8 @@ class ProxyContractTests(unittest.TestCase):
 
         self.assertIn("dns route53", caddyfile)
         self.assertIn("auto_https disable_redirects", caddyfile)
+        self.assertIn("servers :8443", caddyfile)
+        self.assertIn("protocols h1 h2", caddyfile)
         self.assertIn("https://la.qyp.life:8443", caddyfile)
         self.assertNotIn("*.qyp.life", caddyfile)
         self.assertIn("@video host {$TLS_HOSTNAME}", caddyfile)
@@ -28,6 +30,7 @@ class ProxyContractTests(unittest.TestCase):
 
         self.assertNotIn('"443:443"', compose_file)
         self.assertIn(":8443:8443\"", compose_file)
+        self.assertIn("./Caddyfile:/etc/caddy/Caddyfile:ro", compose_file)
         self.assertIn("external: true", compose_file)
         self.assertIn("video-url-download_default", compose_file)
 

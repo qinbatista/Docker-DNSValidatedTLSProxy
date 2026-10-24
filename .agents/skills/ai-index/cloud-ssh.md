@@ -1,0 +1,3 @@
+# Cloud SSH
+
+compose.cloud.yaml runs a tunnel restricted to host.docker.internal:22. The Caddy codex-ssh path forwards WebSocket upgrades. cloud-access/haproxy.cfg routes SNI la.qyp.life to the existing 8443 TLS listener, with every other SNI routed to the unchanged local VPN listener on 443. The router itself binds 14443; cloud-access/ingress.py redirects only inbound eth0 TCP 443 and permits only those translated flows through the firewall. Existing connections and UDP are untouched. Removing its owned nft table and exact filter rules restores prior routing. cloud-access/client.py is a Linux Codex Cloud installer and SSH ProxyCommand helper, retaining the existing private key and strict public host-key pinning.

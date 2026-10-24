@@ -2,6 +2,11 @@
 # leaving the host's existing port 443 and containers untouched.
 {
 	auto_https disable_redirects
+	# The public listener exposes TCP only. Do not advertise HTTP/3/QUIC to
+	# clients such as Apple Shortcuts when UDP 8443 is unavailable.
+	servers :8443 {
+		protocols h1 h2
+	}
 }
 
 # This endpoint needs a certificate for the single public downloader hostname.
@@ -10,6 +15,14 @@
 https://la.qyp.life:8443 {
 	tls {
 		dns route53
+	}
+
+	handle /codex-ssh/* {
+		reverse_proxy cloud-ssh-tunnel:8080
+	}
+
+	handle_path /cloud/* {
+		reverse_proxy cloud-ssh-files:8080
 	}
 
 	@video host {$TLS_HOSTNAME}

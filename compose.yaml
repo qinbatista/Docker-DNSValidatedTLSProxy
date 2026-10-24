@@ -3,6 +3,11 @@ name: la-dns-tls-proxy
 services:
   proxy:
     image: "${PROXY_IMAGE:-ghcr.io/qinbatista/la-dns-tls-proxy:latest}"
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    dns_opt:
+      - use-vc
     build:
       context: .
     container_name: la-dns-tls-proxy
@@ -14,7 +19,11 @@ services:
       XDG_DATA_HOME: /data
     ports:
       - "${PUBLIC_BIND_ADDRESS:-0.0.0.0}:8443:8443"
+      # Bind every IPv6 interface so a changing AT&T delegated prefix does not
+      # require a Compose change. Docker must have IPv6 publishing enabled.
+      - "[${PUBLIC_IPV6_BIND_ADDRESS:-::}]:8443:8443"
     volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

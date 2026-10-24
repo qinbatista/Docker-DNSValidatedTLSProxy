@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "repository": ".agents/skills/ai-index/repository.md",
+    "structure": ".agents/skills/ai-index/structure.md",
+    "verification": ".agents/skills/ai-index/verification.md"
+  },
+  "modules": [
+    {
+      "id": "proxy",
+      "summary": "DNS-01 TLS, existing downloader proxy and deployment",
+      "document": ".agents/skills/ai-index/proxy.md",
+      "sources": [
+        "Caddyfile",
+        "compose.yaml",
+        "Dockerfile"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "cloud-ssh",
+      "summary": "SSH-only HTTPS transport and scoped public ingress",
+      "document": ".agents/skills/ai-index/cloud-ssh.md",
+      "sources": [
+        "compose.cloud.yaml",
+        "cloud-access"
+      ],
+      "dependencies": [
+        {
+          "module": "proxy",
+          "reason": "Uses the existing trusted TLS listener and downloader network"
+        }
+      ],
+      "code_targets": [
+        {
+          "id": "manage-ingress",
+          "file": "cloud-access/ingress.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Apply, inspect or remove only owned Linux ingress and exact firewall rules."
+        },
+        {
+          "id": "install-client",
+          "file": "cloud-access/client.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Install the verified Linux client, retain the matching SSH key and configure a strict HTTPS ProxyCommand."
+        },
+        {
+          "id": "publish-client",
+          "file": "cloud-access/publish.py",
+          "symbol": "main",
+          "anchor": "def main():",
+          "summary": "Verify pinned upstream archives and publish only public client artifacts."
+        }
+      ]
+    }
+  ]
+}

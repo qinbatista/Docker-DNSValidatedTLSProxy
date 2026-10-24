@@ -1,0 +1,17 @@
+[Unit]
+Description=SSH over trusted HTTPS ingress for mypi
+Wants=network-online.target
+After=network-online.target docker.service ufw.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/qyp-life-tls-proxy
+ExecStartPre=/usr/bin/docker compose -f compose.yaml -f compose.cloud.yaml up -d cloud-ssh-tunnel cloud-https-ingress cloud-ssh-files
+ExecStart=/usr/bin/python3 /opt/qyp-life-tls-proxy/cloud-access/ingress.py apply
+ExecStop=/usr/bin/python3 /opt/qyp-life-tls-proxy/cloud-access/ingress.py remove
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target
