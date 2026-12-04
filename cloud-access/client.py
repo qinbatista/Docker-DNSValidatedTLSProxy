@@ -130,7 +130,7 @@ Host la.qyp.life mypi-cloud-git mypi mypi-cloud
         git = shutil.which("git")
         if not git:
             raise SystemExit("Git is required to download the project.")
-        subprocess.run([git, "clone", "ssh://git@la.qyp.life:1022/home/qin/Git/yofaassets.git", str(args.clone_to)], check=True)
+        subprocess.run([git, "clone", "ssh://git@la.qyp.life:1022/GitRepository/yofaassets.git", str(args.clone_to)], check=True)
         print("Project downloaded to " + str(args.clone_to.resolve()))
 
 
