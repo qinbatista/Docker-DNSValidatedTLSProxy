@@ -27,7 +27,11 @@ https://la.qyp.life:8443 {
 
 	@video host {$TLS_HOSTNAME}
 	handle @video {
-		reverse_proxy {$UPSTREAM_CONTAINER_NAME}:{$UPSTREAM_PORT}
+		reverse_proxy https://{$UPSTREAM_CONTAINER_NAME}:{$UPSTREAM_PORT} {
+			transport http {
+				tls_server_name {$TLS_HOSTNAME}
+			}
+		}
 	}
 
 	respond "Not found" 404
