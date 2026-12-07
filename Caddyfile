@@ -19,13 +19,17 @@ https://la.qyp.life:8443 {
 
 	handle /api/developer-uploads {
 		@archive_transfer method POST PUT
-		reverse_proxy @archive_transfer https://{$YOFA_S3_UPSTREAM:192.168.1.85:9443} {
-			transport http {
-				tls_server_name {$TLS_HOSTNAME}
-				response_header_timeout 15m
+		handle @archive_transfer {
+			reverse_proxy https://{$YOFA_S3_UPSTREAM:192.168.1.85:9443} {
+				transport http {
+					tls_server_name {$TLS_HOSTNAME}
+					response_header_timeout 15m
+				}
 			}
 		}
-		respond "Method not allowed" 405
+		handle {
+			respond "Method not allowed" 405
+		}
 	}
 
 	handle /codex-ssh/* {
