@@ -13,7 +13,8 @@
       "sources": [
         "Caddyfile",
         "compose.yaml",
-        "Dockerfile"
+        "Dockerfile",
+        "skills/docker-disaster-recovery"
       ],
       "dependencies": []
     },
@@ -23,7 +24,8 @@
       "document": ".agents/skills/ai-index/cloud-ssh.md",
       "sources": [
         "compose.cloud.yaml",
-        "cloud-access"
+        "cloud-access",
+        ".agents/skills/testing-skill"
       ],
       "dependencies": [
         {

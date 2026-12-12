@@ -5,6 +5,8 @@ description: Validate TLS proxy contracts and real cloud SSH transport without c
 
 # Testing map
 
+When TLS succeeds but a client still fails, report the hostname, client environment and last completed protocol step separately. Keep credentials and private key material out of the report.
+
 | Purpose | Goal | Level | Relative owner | Runner |
 | --- | --- | --- | --- | --- |
 | Proxy contracts | Preserve existing DNS, ports and image contracts | 1 | tests/test_contract.py | python3 -B -m unittest discover -s tests -v |
